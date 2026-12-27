@@ -1,0 +1,32 @@
+# Do not commit source code, build outputs, or release binaries to git.
+# Upload compiled releases (.tar.gz, .exe, .apk, SHA256SUMS.txt) to GitHub Releases instead.
+
+/crates/
+/android/
+/docs/
+/packaging/
+/target/
+/dist/
+/Outbox/
+/Cargo.toml
+/Cargo.lock
+
+# Build / package artifacts
+*.apk
+*.aab
+*.exe
+*.msi
+*.so
+*.dll
+*.tar.gz
+*.zip
+SHA256SUMS.txt
+
+# Editor / OS / temp files
+.gradle/
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
