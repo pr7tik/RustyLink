@@ -6,7 +6,7 @@
 
 <p align="center">
   Fast, private, self-hosted remote access from <strong>Android</strong> to <strong>Arch Linux (Hyprland)</strong> and <strong>Windows 10/11</strong>.<br/>
-  No cloud server. No account. No subscription.
+  No cloud server. No account. No subscription(Yet).
 </p>
 
 ---
@@ -20,13 +20,12 @@
 - **Camera & Microphone** — Stream your PC's camera and microphone independently with visible privacy indicators.
 - **System Monitoring** — Live CPU, RAM, temperature, disk, network throughput, battery, and uptime.
 - **Auto OS Detection** — One single Android APK automatically detects whether it is connected to **Arch Linux** or **Windows**.
-- **Automatic Transport Priority** — `USB (adb reverse)` → `Local Wi-Fi / Hotspot` → `Tailscale` (mTLS 1.3 + Ed25519 certificate pinning on every transport).
-
+- **Seamless Connectivity** — Automatically picks the fastest path between **USB**, **Wi-Fi / Hotspot**, and **Tailscale** — works locally, offline, or anywhere in the world.
 ---
 
 ## Downloads
 
-Download the latest binaries from **[GitHub Releases](https://github.com/pr7tik/RustyLink/releases/latest)**:
+Download the latest version from **[GitHub Releases](https://github.com/pr7tik/RustyLink/releases/latest)**:
 
 | Platform | File |
 | --- | --- |
@@ -46,13 +45,6 @@ No Rust or compiling required. Run:
 curl -fsSL https://github.com/pr7tik/RustyLink/releases/latest/download/install.sh | bash
 ```
 
-What the installer does:
-- Downloads `rustylink-linux-x86_64.tar.gz` and verifies `SHA256SUMS.txt`.
-- Installs `rustylink-agent` and `rustylinkctl` to `~/.local/bin/`.
-- Installs and starts the `systemd --user` service (`rustylink-agent.service`).
-- Installs the desktop notification icon.
-- Prints a one-line `pacman` command if any runtime dependency is missing, and a `ufw` hint if your firewall is active.
-
 **If `ufw` firewall is enabled** (needed for direct Wi-Fi / phone hotspot):
 ```bash
 sudo ufw allow 53317/udp comment "RustyLink"
@@ -63,7 +55,7 @@ sudo ufw allow 53317/udp comment "RustyLink"
 rustylinkctl pair
 ```
 
-**Common CLI commands:**
+**(Optional)Common CLI commands:**
 ```bash
 rustylinkctl status            # Agent status & active connections
 rustylinkctl usb               # Manually apply adb reverse USB tunnel
@@ -92,16 +84,14 @@ rustylink-uninstall            # Uninstall (add --purge to remove config & pairi
 
 ---
 
-## Security
+### 4. Remote Access from Anywhere (Tailscale)
 
-- Mutual TLS 1.3 (`Ed25519`) with SHA-256 fingerprint pinning.
-- Single-use, expiring QR pairing tokens.
-- Per-device capability enforcement and instant revocation.
-- Rejects non-private / non-Tailscale source IPs.
-- Visible host notifications whenever Remote Desktop, Camera, or Microphone is active.
+Want to access your PC when you're away from home (on mobile data or another Wi-Fi network)? Use the free official **Tailscale** app — no port forwarding or cloud server needed.
 
----
-
-## License
-
-MIT
+1. **Install Tailscale** on your PC and Android phone:
+   - **Arch Linux:** `sudo pacman -S tailscale && sudo systemctl enable --now tailscaled && sudo tailscale up`
+   - **Windows:** Download from [tailscale.com/download](https://tailscale.com/download) and sign in.
+   - **Android:** Install **Tailscale** from the Play Store and sign in.
+2. Sign in with the **same account** on both devices and turn Tailscale **ON**.
+3. Pair your phone once while Tailscale is running (`rustylinkctl pair` on Linux or **Pair Phone** on Windows) so your phone saves your PC's Tailscale IP (`100.x.x.x`).
+4. Done — whenever USB or local Wi-Fi isn't available, RustyLink automatically connects through Tailscale from anywhere.
