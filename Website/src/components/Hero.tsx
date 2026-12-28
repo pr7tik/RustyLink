@@ -56,7 +56,7 @@ export function Hero() {
             transition={{ duration: 0.95, delay: 0.68, ease: SLOW_EASE }}
             className="mt-6 max-w-lg text-base leading-relaxed text-[var(--rl-muted)] sm:text-lg"
           >
-            Remote access for Arch Linux &amp; Windows from Android
+            Remotely access your Windows &amp; Linux from Android
           </motion.p>
 
           <motion.div
