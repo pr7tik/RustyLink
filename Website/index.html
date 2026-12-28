@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RustyLink — Control your PC. Anywhere. Zero bloat.</title>
+    <meta
+      name="description"
+      content="Ultra-lightweight, peer-to-peer remote access from Android to Arch Linux (Hyprland) and Windows 10/11. Built in Rust with mTLS 1.3 and zero cloud."
+    />
+    <meta name="theme-color" content="#0B0607" />
+    <meta property="og:title" content="RustyLink — Control your PC. Anywhere. Zero bloat." />
+    <meta
+      property="og:description"
+      content="Remote desktop, terminal, files, camera, and mic from Android to Arch Linux (Hyprland) & Windows. Built in Rust with zero cloud."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RustyLink — Control your PC. Anywhere. Zero bloat." />
+    <meta
+      name="twitter:description"
+      content="Fast, private, self-hosted remote access built in Rust. mTLS 1.3, Ed25519 certificate pinning, zero cloud."
+    />
+    <meta name="twitter:image" content="./logo.png" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./favicon.png" />
+    <link rel="preload" as="image" href="./logo-monitor-dark.png" />
+    <link rel="preload" as="image" href="./logo-monitor-light.png" />
+    <link rel="preload" as="image" href="./logo-link.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rustylink-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#F4F4F6');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
